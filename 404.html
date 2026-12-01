@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><title>Not found [APDCM]</title>
+<script>
+(function () {
+  var p = location.pathname, q = new URLSearchParams(location.search), t = null;
+  if (/\/doku\.php$/.test(p)) t = (q.get("id") || "index") + ".html";
+  else if (/\/lib\/exe\/(fetch|detail)\.php$/.test(p) && q.get("media")) t = "media/" + q.get("media");
+  else if (/\/_media\//.test(p)) t = "media/" + p.split("/_media/")[1];
+  if (t) location.replace("/" + t + location.hash);
+})();
+</script>
+</head><body><p>Page not found. <a href="/">APDCM top page</a></p></body></html>
